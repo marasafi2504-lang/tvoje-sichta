@@ -1885,6 +1885,21 @@
         return;
       case "bkCopy":
         return copyText($("#bkOut").value, "Záloha zkopírována.", $("#bkOut"));
+      case "bkMerge": {
+        let obj = null;
+        try { obj = JSON.parse($("#bkIn").value); } catch (_) { obj = null; }
+        if (!obj || typeof obj !== "object" || !obj.shifts || typeof obj.shifts !== "object") {
+          return toast("Text není čitelný.");
+        }
+        const add = normalizeData(obj).shifts;
+        const keys = Object.keys(add);
+        if (!keys.length) return toast("Nenašel jsem žádné služby.");
+        keys.forEach(k => { data.shifts[k] = add[k]; });
+        save(); renderAll();
+        $("#bkIn").value = "";
+        toast(`Přidáno dní: ${keys.length}.`);
+        return;
+      }
       case "bkRestore": {
         let obj = null;
         try { obj = JSON.parse($("#bkIn").value); } catch (_) { obj = null; }

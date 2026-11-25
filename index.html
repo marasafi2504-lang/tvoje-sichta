@@ -479,13 +479,14 @@
       </div>
       <div data-local-only>
       <h2 style="margin-top:16px">Záloha</h2>
-      <p class="muted" style="margin-top:0">Zálohu zkopírujte do poznámek. Obnovení vložte do pole dole.</p>
+      <p class="muted" style="margin-top:0">Zálohu zkopírujte do poznámek. Obnovení vložte do pole dole. „Přidat do kalendáře“ doplní jen dny z vloženého textu a vaše ostatní služby nechá.</p>
       <div class="stack" style="margin-top:0">
         <button class="btn" data-act="bkShow">Vytvořit zálohu</button>
         <textarea id="bkOut" rows="4" readonly placeholder="Záloha se zobrazí zde"></textarea>
         <button class="btn" data-act="bkCopy">Kopírovat zálohu</button>
         <textarea id="bkIn" rows="4" placeholder="Vložte zálohu sem"></textarea>
-        <button class="btn" data-act="bkRestore">Obnovit ze zálohy</button>
+        <button class="btn" data-act="bkMerge">Přidat do kalendáře (ostatní dny zůstanou)</button>
+        <button class="btn" data-act="bkRestore">Obnovit ze zálohy (přepíše vše)</button>
       </div>
       </div>
     </div>
@@ -639,6 +640,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 
 </html>
