@@ -1941,6 +1941,28 @@
   renderDrive();
   driveReminder();
 
+  // Přidání služeb z odkazu: adresa končí #import=... (data zůstávají v odkazu, na server se neposílají)
+  (function importFromLink() {
+    const m = location.hash.match(/^#import=([A-Za-z0-9_-]+)$/);
+    if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    let add = {};
+    try {
+      const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+      const obj = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+      add = normalizeData(obj).shifts;
+    } catch (_) { return toast("Odkaz je poškozený."); }
+    const keys = Object.keys(add).sort();
+    if (!keys.length) return toast("V odkazu nejsou žádné služby.");
+    if (!confirm(`Přidat do kalendáře ${keys.length} dní (${keys[0]} až ${keys[keys.length - 1]})? Stejné dny se přepíšou, ostatní zůstanou.`)) return;
+    keys.forEach(k => { data.shifts[k] = add[k]; });
+    save();
+    const [y, mo] = keys[0].split("-").map(Number);
+    view = { y, m: mo - 1 };
+    renderAll();
+    toast(`Přidáno dní: ${keys.length}.`);
+  })();
+
   // Instalace jako aplikace a offline režim (jen na https, např. GitHub Pages)
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
